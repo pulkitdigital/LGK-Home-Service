@@ -1,42 +1,35 @@
-import { FiPhone, FiMapPin, FiInstagram, FiClock } from "react-icons/fi";
+import { FiPhone, FiMapPin, FiClock } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import SectionHeader from "../components/SectionHeader";
-import { generalLink, orderLink } from "../utils/whatsapp";
+import { generalLink, getWhatsAppLink } from "../utils/whatsapp";
 
 const quickMessages = [
-  { label: '📦 Bulk order enquiry', message: 'Hi! I want to place a bulk order for bedsheets. Please share MOQ and wholesale pricing.' },
-  { label: '💰 Wholesale price list', message: 'Hi! Can you share the wholesale price list for your bedsheets?' },
-  { label: '🚚 Pan India shipping rates', message: 'Hi! I want to know shipping rates and delivery time for bulk orders across India.' },
-  { label: '🤝 Become a reseller', message: 'Hi! I am interested in becoming a reseller for Prerna Creations. Please share details.' },
+  { label: '❄️ AC service booking', message: 'Hi LGK Home Service! I need AC service. Please share available slots and pricing.' },
+  { label: '🧊 Fridge repair', message: 'Hi LGK Home Service! My fridge needs repair. Please send a technician.' },
+  { label: '🌀 Washing machine repair', message: 'Hi LGK Home Service! My washing machine needs repair. Please share details.' },
+  { label: '💡 Electrician service', message: 'Hi LGK Home Service! I need an electrician for home repair work.' },
+  { label: '💅 Beauty service at home', message: 'Hi LGK Home Service! I want to book a beauty service at home. Please share details.' },
 ]
 
 const contactDetails = [
   {
     icon: <FiPhone size={22} />,
     label: "Phone / WhatsApp",
-    value: "+91 99352 57300",
+    value: "+91 91964 24320",
     href: generalLink(),
     external: true,
   },
   {
     icon: <FiMapPin size={22} />,
-    label: "Store Address",
-    value:
-      "50/A Lalbahadur Shastri Marg, Opp. Girl's High School, Civil Lines, Allahabad",
-    href: "https://www.google.com/maps?q=50/A+Lalbahadur+Shastri+Marg,+Civil+Lines,+Prayagraj",
-    external: true,
-  },
-  {
-    icon: <FiInstagram size={22} />,
-    label: "Instagram",
-    value: "@prernacreationsbedsheet",
-    href: "https://www.instagram.com/prernacreationsbedsheet/",
-    external: true,
+    label: "Service Area",
+    value: "Update with your exact base location and coverage area",
+    href: null,
+    external: false,
   },
   {
     icon: <FiClock size={22} />,
-    label: "Store Hours",
-    value: "Mon – Sat: 10:00 AM – 8:00 PM\nSunday: 11:00 AM – 6:00 PM",
+    label: "Service Hours",
+    value: "Mon – Sat: 9:00 AM – 8:00 PM\nSunday: 10:00 AM – 6:00 PM",
     href: null,
     external: false,
   },
@@ -46,7 +39,7 @@ export default function Contact() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-gradient-to-br from-brand-red-light via-white to-white py-14 border-b border-red-100">
+      <section className="bg-gradient-to-br from-brand-navy-light via-white to-white py-14 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <SectionHeader
             eyebrow="Get In Touch"
@@ -63,48 +56,48 @@ export default function Contact() {
           {/* Left — WhatsApp CTA + Quick Messages */}
           <div>
             {/* Big WhatsApp Button */}
-            <div className="bg-green-50 border border-green-200 rounded-3xl p-8 text-center mb-8">
+            <div className="bg-brand-green-light border border-green-200 rounded-3xl p-8 text-center mb-8">
               <div className="flex justify-center mb-4">
-                <div className="bg-green-500 p-5 rounded-full">
+                <div className="bg-brand-green p-5 rounded-full">
                   <FaWhatsapp size={40} className="text-white" />
                 </div>
               </div>
-              <h3 className="font-display text-2xl font-bold text-gray-900 mb-2">
-                Order on WhatsApp
+              <h3 className="font-display text-2xl font-bold text-brand-navy mb-2">
+                Book on WhatsApp
               </h3>
               <p className="text-gray-500 text-sm mb-6 leading-relaxed">
-                Tap the button below — tell us what you need and we'll help you
-                right away.
+                Tap the button below — tell us your service and area, and
+                we'll confirm a technician right away.
               </p>
               <a
                 href={generalLink()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-3.5 rounded-full transition-colors text-base"
+                className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-8 py-3.5 rounded-full transition-colors text-base"
               >
                 <FaWhatsapp size={20} />
                 Chat Now on WhatsApp
               </a>
-              <p className="text-xs text-gray-400 mt-4">+91 99352 57300</p>
+              <p className="text-xs text-gray-400 mt-4">+91 91964 24320</p>
             </div>
 
             {/* Quick Message Buttons */}
             <div>
               <p className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">
-                Quick Messages
+                Quick Booking
               </p>
               <div className="flex flex-col gap-3">
                 {quickMessages.map((qm) => (
                   <a
                     key={qm.label}
-                    href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(qm.message)}`}
+                    href={getWhatsAppLink(qm.message)}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 bg-white border border-gray-200 hover:border-green-400 hover:bg-green-50 rounded-xl px-4 py-3 text-sm text-gray-700 font-medium transition-colors group"
+                    className="flex items-center gap-3 bg-white border border-gray-200 hover:border-brand-green hover:bg-brand-green-light rounded-xl px-4 py-3 text-sm text-gray-700 font-medium transition-colors group"
                   >
                     <FaWhatsapp
                       size={18}
-                      className="text-green-500 shrink-0 group-hover:scale-110 transition-transform"
+                      className="text-brand-green shrink-0 group-hover:scale-110 transition-transform"
                     />
                     {qm.label}
                   </a>
@@ -113,7 +106,7 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right — Contact Details + Map */}
+          {/* Right — Contact Details */}
           <div>
             {/* Contact Cards */}
             <div className="flex flex-col gap-4 mb-8">
@@ -122,7 +115,7 @@ export default function Contact() {
                   key={item.label}
                   className="flex items-start gap-4 bg-white border border-gray-100 rounded-2xl p-5 shadow-sm"
                 >
-                  <div className="bg-brand-red-light p-3 rounded-xl shrink-0 text-brand-red">
+                  <div className="bg-brand-navy-light p-3 rounded-xl shrink-0 text-brand-navy">
                     {item.icon}
                   </div>
                   <div>
@@ -134,7 +127,7 @@ export default function Contact() {
                         href={item.href}
                         target={item.external ? "_blank" : "_self"}
                         rel="noreferrer"
-                        className="text-gray-800 text-sm font-medium hover:text-brand-red transition-colors leading-relaxed"
+                        className="text-gray-800 text-sm font-medium hover:text-brand-navy transition-colors leading-relaxed"
                       >
                         {item.value}
                       </a>
@@ -148,53 +141,38 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Map */}
-            <div className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm h-64">
-              <iframe
-                title="Prerna Creations Store Location"
-                src="https://www.google.com/maps?q=50/A+Lalbahadur+Shastri+Marg,+Civil+Lines,+Prayagraj,+Uttar+Pradesh&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            {/* Booking Flow Reminder */}
+            <div className="bg-brand-navy rounded-2xl p-6 text-white">
+              <p className="font-display font-semibold text-base mb-3">How Booking Works</p>
+              <ol className="text-sm text-blue-100 leading-relaxed space-y-1.5 list-decimal list-inside">
+                <li>Message us on WhatsApp</li>
+                <li>Select your service category</li>
+                <li>Share your details (name, mobile, address, problem)</li>
+                <li>Get instant booking confirmation</li>
+              </ol>
             </div>
           </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-brand-red py-14 text-center">
+      <section className="bg-brand-navy py-14 text-center">
         <div className="max-w-xl mx-auto px-4">
           <h2 className="font-display text-3xl font-bold text-white mb-3">
-            Visit Us in Allahabad
+            Ready to Book a Service?
           </h2>
-          <p className="text-red-100 text-sm mb-8 leading-relaxed">
-            Come to our store at Civil Lines and explore 500+ designs in person.
-            Or just WhatsApp us — we deliver too.
+          <p className="text-blue-100 text-sm mb-8 leading-relaxed">
+            Send us a message on WhatsApp — no app download, no waiting on calls.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={generalLink()}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-white text-brand-red font-bold px-7 py-3 rounded-full hover:bg-red-50 transition-colors"
-            >
-              <FaWhatsapp size={20} />
-              WhatsApp Us
-            </a>
-            <a
-              href="https://www.google.com/maps?q=50/A+Lalbahadur+Shastri+Marg,+Civil+Lines,+Prayagraj"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 border-2 border-white text-white font-bold px-7 py-3 rounded-full hover:bg-white hover:text-brand-red transition-colors"
-            >
-              <FiMapPin size={18} />
-              Get Directions
-            </a>
-          </div>
+          <a
+            href={generalLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-white text-brand-navy font-bold px-7 py-3 rounded-full hover:bg-gray-50 transition-colors"
+          >
+            <FaWhatsapp size={20} />
+            WhatsApp Us
+          </a>
         </div>
       </section>
     </>

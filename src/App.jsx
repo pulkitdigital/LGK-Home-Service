@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
-import Catalog from './pages/Catalog'
+import Services from './pages/Services'
 import About from './pages/About'
 import Contact from './pages/Contact'
 
@@ -16,7 +16,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>

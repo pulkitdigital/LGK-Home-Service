@@ -5,7 +5,7 @@ import { generalLink } from '../utils/whatsapp'
 
 const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/catalog', label: 'Catalog' },
+  { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -20,15 +20,15 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
           <img
-            src="/favicon.webp"
-            alt="Prerna Creations Logo"
-            className="h-10 w-10 object-contain"
+            src="/logo.webp"
+            alt="LGK Home Service Logo"
+            className="h-11 w-11 object-contain"
           />
           <div className="leading-tight">
-            <p className="font-display text-brand-red font-bold text-lg leading-none">
-              Prerna Creations
+            <p className="font-display text-brand-navy font-bold text-lg leading-none">
+              LGK <span className="text-brand-green">Home Service</span>
             </p>
-            <p className="text-xs text-gray-500 tracking-wide">Premium Bedsheets</p>
+            <p className="text-xs text-gray-500 tracking-wide">Repair · Maintain · Improve</p>
           </div>
         </Link>
 
@@ -42,8 +42,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-brand-red border-b-2 border-brand-red pb-0.5'
-                    : 'text-gray-600 hover:text-brand-red'
+                    ? 'text-brand-navy border-b-2 border-brand-orange pb-0.5'
+                    : 'text-gray-600 hover:text-brand-navy'
                 }`
               }
             >
@@ -57,10 +57,10 @@ export default function Navbar() {
           href={generalLink()}
           target="_blank"
           rel="noreferrer"
-          className="hidden md:flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white text-sm font-medium px-4 py-2 rounded-full transition-colors"
+          className="hidden md:flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-dark text-white text-sm font-medium px-4 py-2 rounded-full transition-colors"
         >
           <FiPhone size={15} />
-          Order Now
+          Book Now
         </a>
 
         {/* Mobile Hamburger */}
@@ -85,7 +85,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   `text-sm font-medium py-1.5 border-b border-gray-100 ${
-                    isActive ? 'text-brand-red' : 'text-gray-600'
+                    isActive ? 'text-brand-navy' : 'text-gray-600'
                   }`
                 }
               >
@@ -96,10 +96,10 @@ export default function Navbar() {
               href={generalLink()}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 flex items-center justify-center gap-2 bg-brand-red text-white text-sm font-medium px-4 py-2.5 rounded-full"
+              className="mt-2 flex items-center justify-center gap-2 bg-brand-orange text-white text-sm font-medium px-4 py-2.5 rounded-full"
             >
               <FiPhone size={15} />
-              Order on WhatsApp
+              Book on WhatsApp
             </a>
           </nav>
         </div>

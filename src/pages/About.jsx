@@ -1,48 +1,49 @@
-import { FiMapPin, FiPhone, FiInstagram, FiCheck } from 'react-icons/fi'
+import { FiMapPin, FiPhone, FiCheck } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
 import SectionHeader from '../components/SectionHeader'
 import { generalLink } from '../utils/whatsapp'
 
 const whyUs = [
-  'Heavy cotton fabric — durable and premium quality',
-  'Fitted sheets with strong elastic — perfect fit guaranteed',
-  '500+ designs updated regularly',
-  'All sizes: Single, Double, Queen, King',
-  'Bulk & wholesale orders welcome',
-  'Pan India shipping — all states covered',
-  'Resellers and wholesalers get special pricing',
-  'Consistent quality across every batch',
+  'Verified and trained technicians for every service category',
+  'Transparent pricing — no hidden charges after the job is done',
+  'Same-day and next-day slots available',
+  '5 service categories under one roof: AC, Fridge, Washing Machine, Electrician, Beauty',
+  'Simple WhatsApp booking — no app download needed',
+  'Genuine spare parts and quality products used',
+  'Doorstep service across the city',
+  'Consistent service quality on every visit',
 ]
 
 export default function About() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-brand-red-light via-white to-white py-14 border-b border-red-100">
+      <section className="bg-gradient-to-br from-brand-navy-light via-white to-white py-14 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
 
           <div className="flex-1">
             <SectionHeader
               eyebrow="Who We Are"
-              title="About Prerna Creations"
-              subtitle="A trusted wholesale bedsheet supplier based in Allahabad — serving resellers and businesses across India."
+              title="About LGK Home Service"
+              subtitle="A trusted home service partner for AC, Fridge, Washing Machine, Electrician and Beauty needs."
             />
             <p className="text-gray-500 text-sm leading-relaxed mt-4">
-              Prerna Creations is a manufacturer and bulk supplier of premium fitted, printed,
-              and plain bedsheets. Based in Civil Lines, Allahabad, we have been supplying
-              quality bedsheets to resellers, wholesalers, and retailers across India.
+              LGK Home Service connects households with verified technicians and
+              beauticians for everyday repair, maintenance and improvement needs.
+              From a leaking AC to a bridal makeup booking, everything is handled
+              through one simple WhatsApp conversation.
             </p>
             <p className="text-gray-500 text-sm leading-relaxed mt-3">
-              We use heavy cotton fabric that is soft, durable, and easily washable —
-              making it perfect for retail and resale. Our designs are updated regularly
-              to match market trends, and we ship Pan India with bulk pricing available
-              for all order sizes.
+              Our promise is simple — Repair, Maintain, Improve. We work with
+              trained professionals across every category, keep pricing
+              transparent, and aim to get a technician to your door the same day
+              you message us.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
-              {['Pan India Shipping', 'Wholesale Pricing', 'Bulk Orders Welcome', 'Resellers Welcome'].map((badge) => (
+              {['Same-Day Service', 'Verified Technicians', 'Transparent Pricing', 'WhatsApp Booking'].map((badge) => (
                 <span
                   key={badge}
-                  className="text-xs bg-brand-red-light text-brand-red px-3 py-1.5 rounded-full font-medium"
+                  className="text-xs bg-brand-navy-light text-brand-navy px-3 py-1.5 rounded-full font-medium"
                 >
                   {badge}
                 </span>
@@ -51,17 +52,17 @@ export default function About() {
           </div>
 
           <div className="flex-1 flex justify-center">
-            <div className="bg-white rounded-3xl shadow-xl p-10 flex flex-col items-center gap-4 border border-red-100 w-full max-w-xs">
+            <div className="bg-white rounded-3xl shadow-xl p-10 flex flex-col items-center gap-4 border border-gray-100 w-full max-w-xs">
               <img
-                src="/favicon.webp"
-                alt="Prerna Creations"
+                src="/logo.webp"
+                alt="LGK Home Service"
                 className="h-28 w-28 object-contain"
               />
-              <p className="font-display text-xl font-bold text-brand-red text-center">
-                Prerna Creations
+              <p className="font-display text-xl font-bold text-brand-navy text-center">
+                LGK Home Service
               </p>
               <p className="text-gray-400 text-xs text-center">
-                Wholesale Bedsheet Supplier · Allahabad, UP
+                Repair · Maintain · Improve
               </p>
             </div>
           </div>
@@ -72,8 +73,8 @@ export default function About() {
       <section className="max-w-6xl mx-auto px-4 py-16">
         <SectionHeader
           eyebrow="Why Choose Us"
-          title="Why Resellers Trust Us"
-          subtitle="Consistent quality, bulk pricing and Pan India reach — everything a reseller needs."
+          title="Why Customers Trust Us"
+          subtitle="Verified technicians, transparent pricing and quick response — everything a household needs."
           center
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
@@ -82,8 +83,8 @@ export default function About() {
               key={point}
               className="flex items-start gap-3 bg-white border border-gray-100 rounded-2xl p-5 shadow-sm"
             >
-              <div className="bg-brand-red-light p-2 rounded-full shrink-0">
-                <FiCheck size={16} className="text-brand-red" />
+              <div className="bg-brand-green-light p-2 rounded-full shrink-0">
+                <FiCheck size={16} className="text-brand-green" />
               </div>
               <p className="text-gray-700 text-sm font-medium leading-snug">{point}</p>
             </div>
@@ -91,103 +92,69 @@ export default function About() {
         </div>
       </section>
 
-      {/* Shipping Info */}
-      <section className="bg-brand-red py-14">
+      {/* Service Coverage */}
+      <section className="bg-brand-navy py-14">
         <div className="max-w-6xl mx-auto px-4 text-center">
-          <p className="text-red-200 text-sm font-semibold uppercase tracking-widest mb-3">
-            Shipping
+          <p className="text-blue-200 text-sm font-semibold uppercase tracking-widest mb-3">
+            Coverage
           </p>
           <h2 className="font-display text-3xl font-bold text-white mb-4">
-            We Ship Across All of India
+            We Serve Across the City
           </h2>
-          <p className="text-red-100 text-sm mb-8 max-w-xl mx-auto leading-relaxed">
-            From Allahabad to Delhi, Mumbai, Surat, Jaipur, Kolkata, Bangalore and beyond —
-            we deliver bulk orders to every state in India.
+          <p className="text-blue-100 text-sm mb-8 max-w-xl mx-auto leading-relaxed">
+            Doorstep technicians and beauticians available across all major
+            areas — update this list with your exact service zones.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            {['Delhi', 'Mumbai', 'Surat', 'Jaipur', 'Kolkata', 'Lucknow', 'Bangalore', 'Hyderabad', 'Chennai', 'Pune', '& More'].map((city) => (
+            {['Civil Lines', 'Tagore Town', 'Katra', 'Georgetown', 'Naini', 'Jhunsi', 'Allahpur', 'Colonelganj', '& More'].map((area) => (
               <span
-                key={city}
-                className="bg-white/20 text-white text-xs font-medium px-4 py-2 rounded-full"
+                key={area}
+                className="bg-white/10 text-white text-xs font-medium px-4 py-2 rounded-full"
               >
-                {city}
+                {area}
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Visit Us */}
-      <section className="bg-brand-red-light py-16">
+      {/* Contact Info */}
+      <section className="bg-brand-navy-light py-16">
         <div className="max-w-6xl mx-auto px-4">
           <SectionHeader
-            eyebrow="Find Us"
-            title="Our Office & Store"
-            subtitle="Visit us in Allahabad or contact us on WhatsApp for bulk enquiries."
+            eyebrow="Reach Us"
+            title="Book Anytime on WhatsApp"
+            subtitle="Message us your service and area — we'll take it from there."
             center
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-            <div className="rounded-2xl overflow-hidden shadow-sm border border-red-100 h-72">
-              <iframe
-                title="Prerna Creations Location"
-                src="https://www.google.com/maps?q=50/A+Lalbahadur+Shastri+Marg,+Civil+Lines,+Prayagraj,+Uttar+Pradesh&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 max-w-3xl mx-auto">
+            <div className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+              <div className="bg-brand-navy-light p-3 rounded-xl shrink-0">
+                <FiPhone size={20} className="text-brand-navy" />
+              </div>
+              <div>
+                <p className="font-semibold text-gray-800 text-sm mb-1">Call / WhatsApp</p>
+                <a
+                  href={generalLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand-navy text-sm font-medium hover:underline"
+                >
+                  +91 96424 320XX
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-col justify-center gap-5">
-              <div className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-red-100 shadow-sm">
-                <div className="bg-brand-red-light p-3 rounded-xl shrink-0">
-                  <FiMapPin size={20} className="text-brand-red" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-800 text-sm mb-1">Office Address</p>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    50/A Lalbahadur Shastri Marg,<br />
-                    Opposite Girl's High School,<br />
-                    Civil Lines, Allahabad, UP
-                  </p>
-                </div>
+            <div className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+              <div className="bg-brand-navy-light p-3 rounded-xl shrink-0">
+                <FiMapPin size={20} className="text-brand-navy" />
               </div>
-
-              <div className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-red-100 shadow-sm">
-                <div className="bg-brand-red-light p-3 rounded-xl shrink-0">
-                  <FiPhone size={20} className="text-brand-red" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-800 text-sm mb-1">Call / WhatsApp</p>
-                  <a
-                    href={generalLink()}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-brand-red text-sm font-medium hover:underline"
-                  >
-                    +91 99352 57300
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-red-100 shadow-sm">
-                <div className="bg-brand-red-light p-3 rounded-xl shrink-0">
-                  <FiInstagram size={20} className="text-brand-red" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-800 text-sm mb-1">Instagram</p>
-                  <a
-                    href="https://www.instagram.com/prernacreationsbedsheet/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-brand-red text-sm font-medium hover:underline"
-                  >
-                    @prernacreationsbedsheet
-                  </a>
-                </div>
+              <div>
+                <p className="font-semibold text-gray-800 text-sm mb-1">Service Area</p>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  Update with your exact base location and service radius
+                </p>
               </div>
             </div>
           </div>
@@ -195,22 +162,22 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="bg-brand-red py-14 text-center">
+      <section className="bg-brand-navy py-14 text-center">
         <div className="max-w-xl mx-auto px-4">
           <h2 className="font-display text-3xl font-bold text-white mb-3">
-            Interested in Bulk Orders?
+            Need a Service Today?
           </h2>
-          <p className="text-red-100 text-sm mb-8">
-            WhatsApp us for wholesale pricing, MOQ details and shipping rates across India.
+          <p className="text-blue-100 text-sm mb-8">
+            WhatsApp us your issue and we'll confirm the nearest available slot.
           </p>
           <a
             href={generalLink()}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-brand-red font-bold px-8 py-3.5 rounded-full hover:bg-red-50 transition-colors"
+            className="inline-flex items-center gap-2 bg-white text-brand-navy font-bold px-8 py-3.5 rounded-full hover:bg-gray-50 transition-colors"
           >
             <FaWhatsapp size={22} />
-            Enquire on WhatsApp
+            Book on WhatsApp
           </a>
         </div>
       </section>

@@ -1,14 +1,14 @@
-# Prerna Creations — Official Website
+# LGK Home Service — Official Website
 
-A multi-page business website for **Prerna Creations**, a premium bedsheet store in Allahabad. Built with React + Vite + Tailwind CSS. No backend — orders via WhatsApp.
+A multi-page business website for **LGK Home Service**, a home appliance & beauty service provider. Built with React + Vite + Tailwind CSS. No backend — bookings via WhatsApp chatbot flow.
 
 ---
 
 ## 🔗 Live Info
 
-- **WhatsApp:** +91 99352 57300
-- **Address:** 50/A Lalbahadur Shastri Marg, Opp. Girl's High School, Civil Lines, Allahabad
-- **Instagram:** [@prernacreationsbedsheet](https://www.instagram.com/prernacreationsbedsheet/)
+- **WhatsApp:** +91 96424320
+- **Business:** LGK Home Service — Repair • Maintain • Improve
+- **Services:** AC Service, Fridge Repair, Washing Machine Repair, Electrician Service, Beauty Service
 
 ---
 
@@ -27,35 +27,39 @@ A multi-page business website for **Prerna Creations**, a premium bedsheet store
 ## 📁 Project Structure
 
 ```
-prerna-creations/
+lgk-home-service/
 ├── public/
-│   └── favicon.webp              ← Brand logo (favicon)
+│   └── favicon.png               ← LGK logo (favicon)
 │
 ├── src/
 │   ├── assets/
-│   │   └── products/             ← Product images
-│   │       ├── 1.jpg
-│   │       ├── 2.jpg
-│   │       └── ... (up to 8.jpg)
+│   │   └── services/             ← Service category images/icons
+│   │       ├── ac.jpg
+│   │       ├── fridge.jpg
+│   │       ├── washing-machine.jpg
+│   │       ├── electrician.jpg
+│   │       └── beauty.jpg
 │   │
 │   ├── components/
 │   │   ├── Navbar.jsx            ← Sticky navbar with mobile menu
+│   │   ├── Model.jsx         
 │   │   ├── Footer.jsx            ← Footer with links + contact
 │   │   ├── WhatsAppFloat.jsx     ← Floating WhatsApp button
-│   │   ├── ProductCard.jsx       ← Reusable product card
+│   │   ├── ServiceCard.jsx       ← Reusable service category card
+│   │   ├── SubServiceList.jsx    ← Reusable sub-service list (e.g. AC Installation, AC Gas Filling)
 │   │   └── SectionHeader.jsx     ← Reusable section heading
 │   │
 │   ├── data/
-│   │   └── products.js           ← All product data (name, category, image)
+│   │   └── services.js           ← All service data (category, sub-services, booking fields)
 │   │
 │   ├── pages/
-│   │   ├── Home.jsx              ← Hero + Features + Products + Testimonials
-│   │   ├── Catalog.jsx           ← Product grid with search + filter
+│   │   ├── Home.jsx              ← Hero + Features + Services overview + Testimonials
+│   │   ├── Services.jsx          ← All service categories with sub-services
 │   │   ├── About.jsx             ← Brand story + Why us + Map
-│   │   └── Contact.jsx           ← WhatsApp CTA + Quick messages + Map
+│   │   └── Contact.jsx           ← WhatsApp CTA + Quick booking messages + Map
 │   │
 │   ├── utils/
-│   │   └── whatsapp.js           ← WhatsApp link generator
+│   │   └── whatsapp.js           ← WhatsApp booking link generator
 │   │
 │   ├── App.jsx                   ← Router setup
 │   ├── main.jsx                  ← Entry point
@@ -76,8 +80,8 @@ prerna-creations/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-username/prerna-creations.git
-cd prerna-creations
+git clone https://github.com/your-username/lgk-home-service.git
+cd lgk-home-service
 ```
 
 ### 2. Install dependencies
@@ -91,25 +95,29 @@ npm install
 Create a `.env` file in the root:
 
 ```env
-VITE_WHATSAPP_NUMBER=919935257300
+VITE_WHATSAPP_NUMBER=919642432000
 ```
 
-### 4. Add product images
+> Note: confirm full 10-digit mobile number with country code before going live (91 + 10 digits).
 
-Place your product images in:
+### 4. Add service images
+
+Place service category images in:
 
 ```
-src/assets/products/1.jpg
-src/assets/products/2.jpg
-... up to 8.jpg
+src/assets/services/ac.jpg
+src/assets/services/fridge.jpg
+src/assets/services/washing-machine.jpg
+src/assets/services/electrician.jpg
+src/assets/services/beauty.jpg
 ```
 
 ### 5. Add favicon/logo
 
-Place the brand logo at:
+Place the LGK logo at:
 
 ```
-public/favicon.webp
+public/favicon.png
 ```
 
 ### 6. Start development server
@@ -136,57 +144,138 @@ Output will be in the `dist/` folder. Upload this to any hosting (Hostinger, Net
 
 | Page | Route | Description |
 |------|-------|-------------|
-| Home | `/` | Hero, features, featured products, testimonials |
-| Catalog | `/catalog` | All products with search + category filter |
-| About | `/about` | Brand story, why us, store location map |
-| Contact | `/contact` | WhatsApp CTA, quick messages, contact details |
+| Home | `/` | Hero, features, service category highlights, testimonials |
+| Services | `/services` | All 5 service categories with sub-services + booking CTA |
+| About | `/about` | Brand story, why choose us, service area map |
+| Contact | `/contact` | WhatsApp CTA, quick booking messages, contact details |
 
 ---
 
-## 📦 Adding New Products
+## 🧰 Service Categories & Sub-Services
 
-Open `src/data/products.js` and add a new entry:
+### 1️⃣ AC Service
+- AC Installation
+- AC Gas Filling
+- AC Repair
+- AC Water Leakage
+- AC Cooling Problem
+- AC General Service
+
+**Booking fields:** Name, Mobile Number, Address, AC Brand, Problem
+
+### 2️⃣ Fridge Repair
+- Cooling Problem
+- Gas Filling
+- Compressor Problem
+- Fridge Not Starting
+- Water Leakage
+- General Service
+
+**Booking fields:** Name, Mobile, Address, Fridge Brand, Problem
+
+### 3️⃣ Washing Machine Repair
+- Machine Not Starting
+- Water Drain Problem
+- Dryer Problem
+- Noise Problem
+- Automatic Machine Repair
+- General Service
+
+**Booking fields:** Name, Mobile, Address, Machine Type, Brand, Problem
+
+### 4️⃣ Electrician Service
+- Fan Repair
+- Switch Board Repair
+- Wiring Work
+- Inverter Connection
+- Light Fitting
+- Cooler
+- Induction
+- Full Home Checking
+
+**Booking fields:** Name, Mobile, Address, Problem
+
+### 5️⃣ Beauty Service
+- Facial
+- Cleanup
+- Waxing
+- Threading
+- Hair Cut / Hair Spa
+- Bridal & Party Makeup
+
+**Booking fields:** Name, Mobile Number, Address, Service Required, Preferred Date, Females (as per booking flow)
+
+---
+
+## 📦 Adding a New Service Category
+
+Open `src/data/services.js` and add a new entry:
 
 ```js
 {
-  id: 9,
-  name: 'Your Product Name',
-  category: 'Fitted',        // Fitted / Printed / Plain / King Size / Queen Size
-  size: 'Double Bed',        // Double Bed / King Size / Queen Size
-  image: '/src/assets/products/9.jpg',
-  tag: 'New',                // Bestseller / New / Popular / Premium / '' (empty)
+  id: 6,
+  category: 'Plumber Service',
+  icon: '/src/assets/services/plumber.jpg',
+  subServices: [
+    'Tap Repair',
+    'Pipe Leakage',
+    'Bathroom Fitting',
+    'General Service',
+  ],
+  bookingFields: ['Name', 'Mobile', 'Address', 'Problem'],
+  tag: 'New', // Popular / New / '' (empty)
 }
 ```
 
-Then add the image at `src/assets/products/9.jpg`.
+Then add the icon/image at `src/assets/services/plumber.jpg`.
 
 ---
 
-## 💬 WhatsApp Integration
+## 💬 WhatsApp Booking Flow Integration
 
-All order buttons use `wa.me` links — no paid API needed.
+All booking buttons use `wa.me` links that replicate the chatbot flow — no paid API needed.
 
 ```
-https://wa.me/919935257300?text=Hi, I want to order: [Product Name]
+https://wa.me/919642432000?text=Hi, main [Service Category] book karna chahta/chahti hoon: [Sub-Service Name]
 ```
 
 The utility function is in `src/utils/whatsapp.js`:
 
 ```js
-orderLink('Teal Flower Fitted Bedsheet')
-// → https://wa.me/919935257300?text=Hi%2C%20I%20want%20to%20order%3A%20Teal%20Flower%20Fitted%20Bedsheet...
+bookingLink('AC Service', 'AC Gas Filling')
+// → https://wa.me/919642432000?text=Hi%2C%20main%20AC%20Service%20book%20karna%20chahta%2Fchahti%20hoon%3A%20AC%20Gas%20Filling...
 ```
+
+### Reference Chatbot Flow (for WhatsApp Business / Auto-Reply setup)
+
+```
+Customer: Hi / Hello
+   ↓
+Auto Reply: Namaste 👋 LGK Home Service me aapka swagat hai.
+Services select kre → 1) AC  2) Fridge  3) Washing Machine  4) Electrician  5) Beauty
+   ↓
+[Category selected] → Sub-service list shown
+   ↓
+Details collected (Name, Mobile, Address, Brand/Type, Problem, etc.)
+   ↓
+Confirmation message sent to customer
+```
+
+This same flow logic is mirrored on the website's Services page (category → sub-service → quick WhatsApp message with pre-filled details prompt).
 
 ---
 
-## 🎨 Brand Colors
+## 🎨 Brand Colors (from LGK logo)
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| Brand Red | `#C8102E` | Navbar, buttons, accents |
-| Red Dark | `#A00D24` | Button hover |
-| Red Light | `#FFF0F0` | Section backgrounds |
+| Navy Blue | `#1B2A4A` | Navbar, headings, primary text |
+| Brand Orange | `#F5821F` | "L" of logo, CTA accents, Repair label |
+| Brand Green | `#4CAF50` | "K" of logo, Improve label, success states |
+| Off White | `#F2F0EB` | Section/background |
 | Near Black | `#1A1A1A` | Body text |
+
+**Tagline:** Repair • Maintain • Improve
 
 ---
 
@@ -222,4 +311,4 @@ For Netlify, create `public/_redirects`:
 
 ## 📝 License
 
-Private project — Prerna Creations, Allahabad. All rights reserved.
+Private project — LGK Home Service. All rights reserved.

@@ -1,29 +1,30 @@
 import { useState } from 'react'
-import { categories, products } from '../data/products'
-import ProductCard from '../components/ProductCard'
+import { categoryFilters, services } from '../data/services'
+import ServiceCard from '../components/ServiceCard'
 import SectionHeader from '../components/SectionHeader'
 import { FiSearch } from 'react-icons/fi'
 
-export default function Catalog() {
+export default function Services() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [search, setSearch] = useState('')
 
-  const filtered = products.filter((p) => {
-    const matchCategory =
-      activeCategory === 'All' || p.category === activeCategory
-    const matchSearch = p.name.toLowerCase().includes(search.toLowerCase())
+  const filtered = services.filter((s) => {
+    const matchCategory = activeCategory === 'All' || s.name === activeCategory
+    const matchSearch =
+      s.name.toLowerCase().includes(search.toLowerCase()) ||
+      s.subServices.some((sub) => sub.toLowerCase().includes(search.toLowerCase()))
     return matchCategory && matchSearch
   })
 
   return (
     <>
       {/* Page Header */}
-      <section className="bg-gradient-to-br from-brand-red-light via-white to-white py-12 border-b border-red-100">
+      <section className="bg-gradient-to-br from-brand-navy-light via-white to-white py-12 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4">
           <SectionHeader
-            eyebrow="Our Collection"
-            title="Bedsheet Catalog"
-            subtitle="Browse all designs — fitted, printed & plain in all sizes."
+            eyebrow="Our Services"
+            title="All Home Services"
+            subtitle="Search by problem or browse by category — every service books directly on WhatsApp."
           />
 
           {/* Search Bar */}
@@ -34,10 +35,10 @@ export default function Catalog() {
             />
             <input
               type="text"
-              placeholder="Search bedsheets..."
+              placeholder="Search a service (e.g. gas filling, wiring)..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition"
+              className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:border-brand-navy focus:ring-1 focus:ring-brand-navy transition"
             />
           </div>
         </div>
@@ -48,14 +49,14 @@ export default function Catalog() {
 
         {/* Category Filter */}
         <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((cat) => (
+          {categoryFilters.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
                 activeCategory === cat
-                  ? 'bg-brand-red text-white border-brand-red'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-brand-red hover:text-brand-red'
+                  ? 'bg-brand-navy text-white border-brand-navy'
+                  : 'bg-white text-gray-600 border-gray-200 hover:border-brand-navy hover:text-brand-navy'
               }`}
             >
               {cat}
@@ -65,27 +66,27 @@ export default function Catalog() {
 
         {/* Result Count */}
         <p className="text-sm text-gray-400 mb-6">
-          {filtered.length} product{filtered.length !== 1 ? 's' : ''} found
+          {filtered.length} service categor{filtered.length !== 1 ? 'ies' : 'y'} found
           {activeCategory !== 'All' && (
             <span className="ml-1">
-              in <span className="text-brand-red font-medium">{activeCategory}</span>
+              in <span className="text-brand-navy font-medium">{activeCategory}</span>
             </span>
           )}
         </p>
 
-        {/* Product Grid */}
+        {/* Service Grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((p) => (
-              <ProductCard key={p.id} product={p} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.map((s) => (
+              <ServiceCard key={s.id} service={s} />
             ))}
           </div>
         ) : (
           /* Empty State */
           <div className="text-center py-20">
-            <p className="text-5xl mb-4">🛏️</p>
-            <p className="font-display text-xl font-semibold text-gray-700 mb-2">
-              No bedsheets found
+            <p className="text-5xl mb-4">🛠️</p>
+            <p className="font-display text-xl font-semibold text-brand-navy mb-2">
+              No services found
             </p>
             <p className="text-gray-400 text-sm mb-6">
               Try a different category or search term.
@@ -95,7 +96,7 @@ export default function Catalog() {
                 setActiveCategory('All')
                 setSearch('')
               }}
-              className="px-6 py-2.5 bg-brand-red text-white text-sm font-semibold rounded-full hover:bg-brand-red-dark transition-colors"
+              className="px-6 py-2.5 bg-brand-navy text-white text-sm font-semibold rounded-full hover:bg-brand-navy-dark transition-colors"
             >
               Clear Filters
             </button>
